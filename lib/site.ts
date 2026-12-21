@@ -92,8 +92,8 @@ export const UPDATES = [
 export type Member = { slug: string; name: string; role: string; bio: string; color: string; photo?: string; links?: { label: string; href: string }[] };
 /** To add a photo: drop the image in /public/team/ and set `photo: "/team/martins.jpg"` below. */
 export const TEAM: Member[] = [
-  { slug: "martins", name: "Martins Oyedele", role: "Founder", color: "#0A0A0A", bio: "A computer science student at the University of Lagos who builds technology for Africa's biggest pain points. Martins sets the direction and ships the products.", links: [{ label: "Personal site", href: "https://martins.wmars.live" }, { label: "GitHub", href: "https://github.com/oyedelemartins480-lab" }] },
-  { slug: "jerry", name: "Jerry", role: "Co-builder", color: "#737373", bio: "Building wmars alongside Martins. A full bio is coming soon." },
+  { slug: "martins", name: "Martins Oyedele", role: "Founder", color: "#0A0A0A", bio: "A computer science student at the University of Lagos who builds technology for Africa's biggest pain points. Martins sets the direction and ships the products.", links: [{ label: "Portfolio", href: "https://wmars.live" }, { label: "Personal site", href: "https://martins.wmars.live" }, { label: "Links", href: "https://connect.wmars.live" }, { label: "GitHub", href: "https://github.com/oyedelemartins480-lab" }, { label: "X", href: "https://x.com/martinsoyedele_" }] },
+  { slug: "jerry", name: "Jerry", role: "Co-builder", color: "#737373", bio: "Coming soon." },
 ];
 
 /** Text colour that stays readable on a flat tone. */

@@ -32,7 +32,9 @@ export default function Team() {
                   <h2 className="font-display text-3xl font-black">{m.name}</h2>
                   <p className="mt-1 font-extrabold">{m.role}</p>
                   <p className="sub mt-4">{m.bio}</p>
-                  {m.links && <div className="mt-6 flex flex-wrap gap-2">{m.links.map((l) => <a key={l.label} href={l.href} className="chip" style={tone(m.color)}>{l.label}</a>)}</div>}
+                  {m.links
+                    ? <div className="mt-6 flex flex-wrap gap-2">{m.links.map((l) => <a key={l.label} href={l.href} target="_blank" rel="noopener" className="chip" style={tone(m.color)}>{l.label}</a>)}</div>
+                    : <div className="mt-6 flex flex-wrap gap-2">{["Portfolio", "Links"].map((n) => <span key={n} className="inline-flex min-h-10 items-center rounded-full border-2 border-dashed border-current px-4 text-sm font-extrabold opacity-80">{n}: coming soon</span>)}</div>}
                 </div>
               </li>
             ))}
