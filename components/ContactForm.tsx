@@ -49,27 +49,27 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div role="status" className="rounded-[20px] bg-white p-10 text-center text-[var(--color-ink)]">
-        <div className="relative mx-auto mb-5 grid h-14 w-14 place-items-center rounded-full bg-[var(--color-green)] text-2xl text-white">✓
-          {["#FFC20E", "#D7263D", "#1B9AD6", "#2F3E9E", "#008751", "#F26B1D"].flatMap((c, k) => [0, 1].map((m) => {
+      <div role="status" className="rounded-[20px] bg-white p-10 text-center text-[#0A0A0A]">
+        <div className="relative mx-auto mb-5 grid h-14 w-14 place-items-center rounded-full bg-[#0A0A0A] text-2xl text-white">✓
+          {["#0A0A0A", "#3D3D3D", "#737373", "#A8A8A8", "#D4D4D4", "#0A0A0A"].flatMap((c, k) => [0, 1].map((m) => {
             const a = (k * 60 + m * 30) * Math.PI / 180, d = 54 + m * 22;
             return <i key={c + m} aria-hidden className="burst" style={{ background: c, "--x": `${Math.cos(a) * d}px`, "--y": `${Math.sin(a) * d}px` } as React.CSSProperties} />;
           }))}
         </div>
         <p className="font-display text-3xl font-extrabold">Thank you!</p>
-        <p className="mt-2 text-[#44574c]">{joining ? "We'll send you the group link as soon as it's open." : "We read every message and will reply soon."}</p>
+        <p className="mt-2 text-[#525252]">{joining ? "We'll send you the group link as soon as it's open." : "We read every message and will reply soon."}</p>
       </div>
     );
   }
 
-  const label = "mb-2 block text-sm font-bold text-[var(--color-ink)]";
+  const label = "mb-2 block text-sm font-bold text-[#0A0A0A]";
   return (
-    <form onSubmit={onSubmit} noValidate aria-label="Contact wmars" className="min-w-0 space-y-5 rounded-[20px] bg-white p-6 text-[var(--color-ink)] sm:p-8">
+    <form onSubmit={onSubmit} noValidate aria-label="Contact wmars" className="min-w-0 space-y-5 rounded-[20px] bg-white p-6 text-[#0A0A0A] sm:p-8">
       <fieldset className="min-w-0">
         <legend className={label}>I want to</legend>
         <div ref={chips} className="relative no-scrollbar -mx-6 flex gap-2 overflow-x-auto px-6 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0">
           {ROLES.map((r) => (
-            <label key={r} data-on={role === r} className={`relative inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-full border-2 px-4 text-sm font-bold transition-colors duration-150 ${role === r ? "border-[var(--color-ink)] bg-[var(--color-ink)] text-white" : "border-[#b6c6b3] text-[#44574c] hover:border-[var(--color-ink)]"}`}>
+            <label key={r} data-on={role === r} className={`relative inline-flex min-h-11 shrink-0 cursor-pointer items-center rounded-full border-2 px-4 text-sm font-bold transition-colors duration-150 ${role === r ? "border-[#0A0A0A] bg-[#0A0A0A] text-white" : "border-[#A8A8A8] text-[#525252] hover:border-[#0A0A0A]"}`}>
               <input type="radio" name="role" value={r} checked={role === r} onChange={() => { setRole(r); setErrors((p) => ({ ...p, building: "" })); }} className="sr-only" />
               {r}
             </label>
@@ -87,7 +87,7 @@ export function ContactForm() {
       ))}
 
       <div>
-        <label htmlFor="building" className={label}>{joining ? "Anything you'd like to tell us?" : "Tell us more"} {joining && <span className="font-normal text-[#44574c]">(optional)</span>}</label>
+        <label htmlFor="building" className={label}>{joining ? "Anything you'd like to tell us?" : "Tell us more"} {joining && <span className="font-normal text-[#525252]">(optional)</span>}</label>
         <textarea id="building" name="building" rows={4} className="field resize-y" aria-invalid={!!errors.building} aria-describedby={errors.building ? "building-err" : undefined}
           placeholder={joining ? "What would you like to test or share?" : "The problem, who it hurts, and how often it happens. Or how you'd like to help."}
           onBlur={(e) => validate("building", e.target.value)} onChange={(e) => errors.building && validate("building", e.target.value)} />

@@ -25,7 +25,7 @@ export default function Updates() {
                   <article className="rounded-[20px] border-2 border-[var(--color-ink)] p-6 sm:p-8">
                     <div className="flex flex-wrap items-center gap-3 text-sm font-bold text-[var(--muted)]">
                       <time dateTime={u.date}>{fmtDate(u.date)}</time>
-                      <span className="rounded-full bg-[var(--color-sun)] px-3 py-0.5 text-[var(--color-ink)]">{u.tag}</span>
+                      <span className="rounded-full bg-[#D4D4D4] px-3 py-0.5 text-[var(--color-ink)]">{u.tag}</span>
                     </div>
                     <h2 className="font-display mt-3 text-2xl font-black sm:text-3xl">{u.title}</h2>
                     <p className="mt-3 text-[var(--muted)]">{u.body}</p>

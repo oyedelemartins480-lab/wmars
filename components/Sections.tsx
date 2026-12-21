@@ -31,7 +31,7 @@ export function Focus() {
         <h2 className="h-lg max-w-3xl">Where we build.</h2>
         <p className="lede mt-4">Six areas where Africa&apos;s everyday problems are big, and the solutions are still waiting to be built.</p>
         <div className="mt-10 lg:mt-12">
-          <Snap variant="dots" label="Focus areas" labels={[...FOCUS.map((f) => f.name), "Something else"]} colors={[...FOCUS.map((f) => f.color), "#0E1B14"]}
+          <Snap variant="dots" label="Focus areas" labels={[...FOCUS.map((f) => f.name), "Something else"]} colors={[...FOCUS.map((f) => f.color), "#0A0A0A"]}
             controlsClass="mb-3 lg:hidden"
             scrollerClass="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-1 lg:mx-0 lg:grid lg:grid-cols-6 lg:gap-4 lg:overflow-visible lg:px-0 lg:pb-0">
             {FOCUS.map((f) => (

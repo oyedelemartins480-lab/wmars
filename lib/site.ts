@@ -20,12 +20,12 @@ export const COMMUNITY_HREF = COMMUNITY_URL || "/#community";
 
 export type Focus = { slug: string; name: string; color: string; line: string; projects: string[]; note?: { label: string; href: string } };
 export const FOCUS: Focus[] = [
-  { slug: "fintech", name: "Fintech", color: "#2F3E9E", line: "Payments, invoicing and safety tools that people can trust with their money.", projects: ["billam", "checkam"] },
-  { slug: "agritech", name: "Agritech", color: "#008751", line: "Africa has vast farmable land, yet food scarcity persists. We want that land feeding people and paying farmers.", projects: [], note: { label: "Exploring: Arvest", href: "https://arvest-ten.vercel.app" } },
-  { slug: "preservation", name: "Food preservation", color: "#1B9AD6", line: "Too much food is lost after harvest. Better storage and processing keeps the value at home.", projects: [] },
-  { slug: "gaming", name: "Gaming", color: "#D7263D", line: "Games and competitions that bring people together.", projects: [] },
-  { slug: "socials", name: "Socials", color: "#F26B1D", line: "Spaces where people connect, share ideas and build together.", projects: [] },
-  { slug: "entertainment", name: "Entertainment", color: "#FFC20E", line: "Stories, music and play that carry African culture further.", projects: [] },
+  { slug: "fintech", name: "Fintech", color: "#0A0A0A", line: "Payments, invoicing and safety tools that people can trust with their money.", projects: ["billam", "checkam"] },
+  { slug: "agritech", name: "Agritech", color: "#3D3D3D", line: "Africa has vast farmable land, yet food scarcity persists. We want that land feeding people and paying farmers.", projects: [], note: { label: "Exploring: Arvest", href: "https://arvest-ten.vercel.app" } },
+  { slug: "preservation", name: "Food preservation", color: "#737373", line: "Too much food is lost after harvest. Better storage and processing keeps the value at home.", projects: [] },
+  { slug: "gaming", name: "Gaming", color: "#A8A8A8", line: "Games and competitions that bring people together.", projects: [] },
+  { slug: "socials", name: "Socials", color: "#D4D4D4", line: "Spaces where people connect, share ideas and build together.", projects: [] },
+  { slug: "entertainment", name: "Entertainment", color: "#EDEDED", line: "Stories, music and play that carry African culture further.", projects: [] },
 ];
 
 export type Project = {
@@ -34,7 +34,7 @@ export type Project = {
 };
 export const PROJECTS: Project[] = [
   {
-    slug: "checkam", name: "Checkam", status: "Live MVP", color: "#2F3E9E", sector: "Trust and safety",
+    slug: "checkam", name: "Checkam", status: "Live MVP", color: "#D4D4D4", sector: "Trust and safety",
     tagline: "Know if it's a scam before you tap.",
     summary: "Paste a link or a text message and find out if it's a scam and why, in English or Nigerian Pidgin.",
     problem: "Scam links and messages spread quickly on phones, and most people have no fast way to check one before they tap, reply or pay.",
@@ -43,7 +43,7 @@ export const PROJECTS: Project[] = [
     href: "https://checkam.wmars.live", repo: "checkam",
   },
   {
-    slug: "billam", name: "Billam", status: "Early-stage", color: "#FFC20E", sector: "Fintech",
+    slug: "billam", name: "Billam", status: "Early-stage", color: "#EDEDED", sector: "Fintech",
     tagline: "Send an invoice in about 60 seconds.",
     summary: "Invoicing for Nigerian small businesses. Customers pay through the same link.",
     problem: "Small businesses lose time and money chasing payments when invoicing is slow, manual or buried in chat threads.",
@@ -52,7 +52,7 @@ export const PROJECTS: Project[] = [
     href: "https://billam-six.vercel.app", repo: "billam",
   },
   {
-    slug: "runway", name: "Runway", status: "Live", color: "#008751", sector: "Access to opportunity",
+    slug: "runway", name: "Runway", status: "Live", color: "#A8A8A8", sector: "Access to opportunity",
     tagline: "Never miss a deadline again.",
     summary: "A countdown board for scholarships, grants, fellowships and hackathons.",
     problem: "Talent is everywhere in Africa, but opportunities and their deadlines are scattered, so capable people miss them without ever seeing the date.",
@@ -61,7 +61,7 @@ export const PROJECTS: Project[] = [
     href: "https://runway-tau-bay.vercel.app", repo: "runway",
   },
   {
-    slug: "problemradar", name: "ProblemRadar", status: "Live tracker", color: "#D7263D", sector: "Builder tools",
+    slug: "problemradar", name: "ProblemRadar", status: "Live tracker", color: "#737373", sector: "Builder tools",
     tagline: "Find problems worth solving.",
     summary: "Aggregates sector and company blogs to surface real problems worth solving.",
     problem: "Real problems are scattered across company blogs, sector posts and founder writing, which makes them slow to find and easy to miss.",
@@ -72,16 +72,16 @@ export const PROJECTS: Project[] = [
 ];
 
 export const ROADMAP = [
-  { when: "Now", title: "Early stage, in the open", color: "#008751", points: ["Four products out in the world, from a live MVP to early-stage", "Sharing what we learn and get wrong as we go", "Opening a community group for testers and problem-spotters"] },
-  { when: "2027", title: "Get seen. Ship our first startups.", color: "#FFC20E", points: ["Grow our visibility by building publicly", "Release our first lines of startup products", "Learn from a community that tests and reviews everything"] },
-  { when: "2028", title: "Expand. Bring in manufacturing.", color: "#2F3E9E", points: ["Expand into more markets and sectors", "Ship better, deeper solutions from what we learned", "Bring manufacturing companies to Africa"] },
+  { when: "Now", title: "Early stage, in the open", color: "#0A0A0A", points: ["Four products out in the world, from a live MVP to early-stage", "Sharing what we learn and get wrong as we go", "Opening a community group for testers and problem-spotters"] },
+  { when: "2027", title: "Get seen. Ship our first startups.", color: "#737373", points: ["Grow our visibility by building publicly", "Release our first lines of startup products", "Learn from a community that tests and reviews everything"] },
+  { when: "2028", title: "Expand. Bring in manufacturing.", color: "#D4D4D4", points: ["Expand into more markets and sectors", "Ship better, deeper solutions from what we learned", "Bring manufacturing companies to Africa"] },
 ];
 
 export const PRINCIPLES = [
-  { t: "Name the pain", d: "Who does it hurt, and how often? Every product starts with a real person's problem.", color: "#FFC20E" },
-  { t: "Find the cheapest, safest fix", d: "Affordable, safe and built for real conditions, not ideal ones.", color: "#008751" },
-  { t: "Ship", d: "Real users beat perfect plans. We release early and improve fast.", color: "#1B9AD6" },
-  { t: "Build together, in the open", d: "No problem is too big when people cooperate. We share the wins and the misses, and invite you in.", color: "#D7263D" },
+  { t: "Name the pain", d: "Who does it hurt, and how often? Every product starts with a real person's problem.", color: "#0A0A0A" },
+  { t: "Find the cheapest, safest fix", d: "Affordable, safe and built for real conditions, not ideal ones.", color: "#3D3D3D" },
+  { t: "Ship", d: "Real users beat perfect plans. We release early and improve fast.", color: "#737373" },
+  { t: "Build together, in the open", d: "No problem is too big when people cooperate. We share the wins and the misses, and invite you in.", color: "#A8A8A8" },
 ];
 
 export const UPDATES = [
@@ -92,10 +92,10 @@ export const UPDATES = [
 export type Member = { slug: string; name: string; role: string; bio: string; color: string; photo?: string; links?: { label: string; href: string }[] };
 /** To add a photo: drop the image in /public/team/ and set `photo: "/team/martins.jpg"` below. */
 export const TEAM: Member[] = [
-  { slug: "martins", name: "Martins Oyedele", role: "Founder", color: "#FFC20E", bio: "A computer science student at the University of Lagos who builds technology for Africa's biggest pain points. Martins sets the direction and ships the products.", links: [{ label: "Personal site", href: "https://martins.wmars.live" }, { label: "GitHub", href: "https://github.com/oyedelemartins480-lab" }] },
-  { slug: "jerry", name: "Jerry", role: "Co-builder", color: "#2F3E9E", bio: "Building wmars alongside Martins. A full bio is coming soon." },
+  { slug: "martins", name: "Martins Oyedele", role: "Founder", color: "#0A0A0A", bio: "A computer science student at the University of Lagos who builds technology for Africa's biggest pain points. Martins sets the direction and ships the products.", links: [{ label: "Personal site", href: "https://martins.wmars.live" }, { label: "GitHub", href: "https://github.com/oyedelemartins480-lab" }] },
+  { slug: "jerry", name: "Jerry", role: "Co-builder", color: "#737373", bio: "Building wmars alongside Martins. A full bio is coming soon." },
 ];
 
-/** Text colour that stays readable on a flat brand colour. */
-export const INK = "#0E1B14";
-export const fg = (c: string) => (["#FFC20E", "#1B9AD6", "#F26B1D"].includes(c.toUpperCase()) ? INK : "#FFFFFF");
+/** Text colour that stays readable on a flat tone. */
+export const INK = "#0A0A0A";
+export const fg = (c: string) => { const n = parseInt(c.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) > 140 ? INK : "#FFFFFF"; };

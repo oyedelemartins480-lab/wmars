@@ -48,7 +48,7 @@ export function Dock() {
   void lastY;
   return (
     <nav aria-label="Quick navigation" className={`fixed inset-x-3 bottom-[max(.75rem,env(safe-area-inset-bottom))] z-40 md:hidden transition-[transform,opacity] duration-300 ${hidden ? "translate-y-[140%] opacity-0" : "translate-y-0 opacity-100"}`} style={{ transitionTimingFunction: "cubic-bezier(0.2,0,0,1)" }}>
-      <div className="relative grid grid-cols-5 items-center rounded-[20px] bg-[var(--color-ink)] p-1.5">
+      <div className="relative grid grid-cols-5 items-center rounded-[20px] bg-black p-1.5 border border-white/20">
         {idx >= 0 && ITEMS[idx].k !== "join" && (
           <span aria-hidden className="absolute bottom-1.5 left-1.5 top-1.5 rounded-[14px] bg-white/20 transition-transform duration-300"
             style={{ width: "calc((100% - 0.75rem) / 5)", transform: `translateX(${idx * 100}%)`, transitionTimingFunction: "cubic-bezier(0.2,0,0,1)" }} />

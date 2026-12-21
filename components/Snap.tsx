@@ -61,7 +61,7 @@ export function Snap({ children, labels, colors, variant, scrollerClass, control
           <div className="flex items-center justify-center gap-1" role="group" aria-label={label}>
             {labels.map((l, k) => (
               <button key={l} type="button" onClick={() => go(k)} aria-label={`Go to ${l}`} aria-current={i === k} className="grid h-8 place-items-center px-1">
-                <span className="block h-2 rounded-full transition-all duration-300" style={{ width: i === k ? 28 : 8, background: i === k ? colors[k] : "#b6c6b3" }} />
+                <span className="block h-2 rounded-full transition-all duration-300" style={{ width: i === k ? 28 : 8, background: i === k ? "#0A0A0A" : "#BDBDBD" }} />
               </button>
             ))}
           </div>

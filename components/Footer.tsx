@@ -7,11 +7,11 @@ const COLS: { h: string; l: [string, string][] }[] = [
 ];
 export function Footer() {
   return (
-    <footer className="bg-[var(--color-ink)] text-white">
+    <footer className="bg-black text-white">
       <div className="wrap grid gap-12 py-14 md:grid-cols-[1.3fr_2fr]">
         <div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/wmars-logo.svg" alt="wmars" width={160} height={132} className="h-16 w-auto" />
+          <img src="/wmars-logo.svg" alt="wmars" width={120} height={99} className="h-10 w-auto" />
           <p className="font-display mt-5 text-3xl font-black">Industrialize Africa.</p>
           <p className="mt-2 text-white/75">An early-stage company in Lagos, Nigeria.</p>
         </div>

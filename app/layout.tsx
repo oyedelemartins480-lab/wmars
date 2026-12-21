@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image", title: SITE.shareTitle, description: SITE.shareDescription, images: ["/og.jpg"] },
   robots: { index: true, follow: true },
 };
-export const viewport: Viewport = { themeColor: "#0B3D2E" };
+export const viewport: Viewport = { themeColor: "#0A0A0A" };
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -31,7 +31,8 @@ const jsonLd = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js");try{if(localStorage.getItem("wmars-inv")==="1")document.documentElement.classList.add("inv")}catch(e){}' }} /></head>
       <body>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:rounded-lg focus:bg-white focus:px-4 focus:py-3 focus:text-black">Skip to content</a>
