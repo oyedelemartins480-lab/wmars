@@ -31,8 +31,23 @@ export async function POST(req: Request) {
   if (m.link && !/^https?:\/\//i.test(m.link)) return NextResponse.json({ error: "The link should start with http:// or https://." }, { status: 400 });
 
   const { SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, RESEND_API_KEY, NOTIFY_TO, NOTIFY_FROM } = process.env;
-  if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY)
-    return NextResponse.json({ error: "The form isn't connected yet." }, { status: 503 });
+  if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
+    // No keys on this project: hand the message to the martins site, which already owns the
+    // Supabase table and the email alert. One shared inbox, nothing secret copied.
+    const relay = await fetch(process.env.PARTNER_RELAY_URL || "https://martins.wmars.live/api/partner", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-forwarded-for": ip },
+      body: JSON.stringify({ ...m, link: m.link ?? "", how: m.how ?? "" }),
+      signal: AbortSignal.timeout(15_000),
+    }).catch((e) => { console.error("relay network error:", e instanceof Error ? e.message : e); return null; });
+    if (!relay) return NextResponse.json({ error: "Couldn't reach the server (code relay). Please try again." }, { status: 502 });
+    if (!relay.ok) {
+      const j = (await relay.json().catch(() => null)) as { error?: string } | null;
+      console.error("relay failed:", relay.status);
+      return NextResponse.json({ error: j?.error ?? `Couldn't send your message (code ${relay.status}).` }, { status: relay.status === 429 ? 429 : 502 });
+    }
+    return NextResponse.json({ ok: true });
+  }
 
   const base = SUPABASE_URL.trim().replace(/\/+$/, "").replace(/\/rest\/v1$/, "");
   const key = SUPABASE_SERVICE_ROLE_KEY.trim();
