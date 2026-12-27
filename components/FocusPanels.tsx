@@ -7,7 +7,7 @@ import { Photo } from "./Photo";
 import { Snap } from "./Snap";
 
 const PIC: Record<string, { k: PhotoKey; pos?: string }> = {
-  fintech: { k: "trader", pos: "68% 50%" }, agritech: { k: "farmer", pos: "42% 40%" }, preservation: { k: "produce", pos: "45% 60%" },
+  fintech: { k: "trader", pos: "var(--fin) 50%" }, agritech: { k: "farmer", pos: "42% 40%" }, preservation: { k: "produce", pos: "45% 60%" },
   gaming: { k: "gaming", pos: "82% 40%" }, socials: { k: "together", pos: "50% 45%" }, entertainment: { k: "band", pos: "70% 45%" },
 };
 

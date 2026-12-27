@@ -131,20 +131,22 @@ html.inv .lens-bw { filter: invert(1) grayscale(1) contrast(1.15) brightness(.62
 
 /* Focus doors */
 .door { position: relative; flex: 0 0 84%; scroll-snap-align: center; height: 30rem; border-radius: 20px; overflow: hidden; background: #0A0A0A; color: #fff; }
-.door .photo { position: absolute; inset: 0; }
-.door-body { position: absolute; inset: auto .75rem .75rem; padding: 1.25rem; border-radius: 14px; background: #0A0A0A; }
+.door { --fin: 80%; display: flex; flex-direction: column; }
+.door .photo { flex: 1; min-height: 0; }
+.door-body { padding: 1.35rem 1.4rem 1.5rem; }
 .door .chip { --fg: #fff; --c: #0A0A0A; }
 .door-tab { display: none; }
 .door-more { flex: 0 0 84%; scroll-snap-align: center; height: 30rem; border-radius: 20px; border: 2px dashed #0A0A0A; padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; }
 @media (min-width: 640px) { .door, .door-more { flex-basis: 52%; } }
 @media (min-width: 1024px) {
-  .door { flex: 1 1 0; height: 100%; cursor: pointer; transition: flex-grow .7s var(--ease); }
+  .door { --fin: 46%; display: block; flex: 1 1 0; height: 100%; cursor: pointer; transition: flex-grow .7s var(--ease); }
   .door.open { flex-grow: 6; cursor: default; }
+  .door .photo { position: absolute; inset: 0; }
   .door-tab { position: absolute; inset: 0; z-index: 1; display: flex; align-items: center; justify-content: flex-end; flex-direction: column; gap: .9rem; padding-bottom: 1.4rem; font-weight: 900; font-size: 1.2rem; transition: opacity .25s; }
   .door-tab span { order: -1; writing-mode: vertical-rl; rotate: 180deg; background: #0A0A0A; padding: .8rem .45rem; border-radius: 10px; }
   .door-tab svg { box-sizing: content-box; padding: .55rem; border-radius: 10px; background: #fff; color: #0A0A0A; }
   .door.open .door-tab { opacity: 0; pointer-events: none; }
-  .door-body { inset: auto auto 1rem 1rem; width: 23rem; opacity: 0; visibility: hidden; translate: 0 16px; transition: opacity .2s, translate .2s, visibility .2s; }
+  .door-body { position: absolute; inset: auto auto 1rem 1rem; width: 19rem; padding: 1.25rem; border-radius: 14px; background: #0A0A0A; opacity: 0; visibility: hidden; translate: 0 16px; transition: opacity .2s, translate .2s, visibility .2s; }
   .door.open .door-body { opacity: 1; visibility: visible; translate: 0 0; transition: opacity .45s var(--ease) .3s, translate .45s var(--ease) .3s, visibility 0s .3s; }
   .door-more { flex: 0 0 5.5rem; height: 100%; align-items: center; justify-content: center; padding: 0; transition: background-color .2s, color .2s; }
   .door-more:hover { background: #0A0A0A; color: #fff; }
