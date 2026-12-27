@@ -10,11 +10,12 @@ type Props = {
   scrollerClass: string;
   controlsClass: string;
   as?: "div" | "ol";
+  controlsAfter?: boolean;
   label: string;
 };
 
 /** Swipeable snap scroller on phones with synced tabs or dots. Desktop layout comes from scrollerClass. */
-export function Snap({ children, labels, colors, variant, scrollerClass, controlsClass, as = "div", label }: Props) {
+export function Snap({ children, labels, colors, variant, scrollerClass, controlsClass, as = "div", label, controlsAfter }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const [i, setI] = useState(0);
   const n = labels.length;
@@ -46,7 +47,7 @@ export function Snap({ children, labels, colors, variant, scrollerClass, control
   };
   const Tag = as as "div";
   return (
-    <div>
+    <div className={controlsAfter ? "flex flex-col-reverse" : ""}>
       <div className={controlsClass}>
         {variant === "tabs" ? (
           <div role="tablist" aria-label={label} className="relative grid rounded-2xl border-2 border-[var(--color-ink)] bg-white p-1" style={{ gridTemplateColumns: `repeat(${n}, 1fr)` }}>
@@ -60,14 +61,14 @@ export function Snap({ children, labels, colors, variant, scrollerClass, control
         ) : (
           <div className="flex items-center justify-center gap-1" role="group" aria-label={label}>
             {labels.map((l, k) => (
-              <button key={l} type="button" onClick={() => go(k)} aria-label={`Go to ${l}`} aria-current={i === k} className="grid h-8 place-items-center px-1">
+              <button key={l} type="button" onClick={() => go(k)} aria-label={`Go to ${l}`} aria-current={i === k} className="grid h-10 min-w-7 place-items-center px-1">
                 <span className="block h-2 rounded-full transition-all duration-300" style={{ width: i === k ? 28 : 8, background: i === k ? "#0A0A0A" : "#BDBDBD" }} />
               </button>
             ))}
           </div>
         )}
       </div>
-      <Tag ref={ref as React.RefObject<HTMLDivElement>} className={`relative ${scrollerClass}`} tabIndex={0} aria-label={label}>{children}</Tag>
+      <Tag ref={ref as React.RefObject<HTMLDivElement>} className={`relative snap-x ${scrollerClass}`} tabIndex={0} aria-label={label}>{children}</Tag>
     </div>
   );
 }

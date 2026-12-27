@@ -22,10 +22,10 @@ export default function Team() {
             {TEAM.map((m) => (
               <li key={m.slug} className="tile overflow-hidden" style={tone(m.color)}>
                 {/* Photo area: set `photo` in lib/site.ts (file in /public/team/) to replace the initials. */}
-                <div className="relative grid aspect-[16/10] place-items-center overflow-hidden bg-black/10">
+                <div className="relative grid aspect-[5/4] place-items-center overflow-hidden" style={{ background: m.photo ? "#D4D4D4" : "rgba(0,0,0,.18)" }}>
                   {m.photo
                     // eslint-disable-next-line @next/next/no-img-element
-                    ? <img src={m.photo} alt={m.name} className="h-full w-full object-cover" />
+                    ? <img src={m.photo} alt={m.name} className="keep absolute bottom-0 right-0 h-[96%] w-auto max-w-none object-contain grayscale transition-[filter] duration-700 hover:grayscale-0" />
                     : <span aria-hidden className="font-display text-[clamp(5rem,16vw,9rem)] font-black leading-none">{initials(m.name)}</span>}
                 </div>
                 <div className="p-6 sm:p-8">

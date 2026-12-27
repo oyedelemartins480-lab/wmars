@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Shell } from "@/components/Shell";
 import { Icon } from "@/components/Icons";
-import { tone } from "@/components/Sections";
+import { tone, Devices } from "@/components/Sections";
 import { SITE, PROJECTS, fg } from "@/lib/site";
 
 export const dynamicParams = false;
@@ -27,7 +27,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
   const others = PROJECTS.filter((x) => x.slug !== p.slug);
   const jsonLd = { "@context": "https://schema.org", "@type": "SoftwareApplication", name: p.name, description: p.summary, applicationCategory: "WebApplication", url: p.href, creator: { "@id": `${SITE.url}/#org` } };
   const blocks: [string, string][] = [["The problem", p.problem], ["Who it's for", p.who], ["The approach", p.approach]];
-  const c = { "--c": p.color } as React.CSSProperties;
+  const c = { "--c": p.color, "--fg": fg(p.color) } as React.CSSProperties;
   return (
     <Shell>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
@@ -46,6 +46,10 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
             <a href={`${SITE.github}/${p.repo}`} target="_blank" rel="noopener" className="btn btn-ghost">See the code</a>
           </div>
         </div>
+      </section>
+
+      <section aria-label={`${p.name} screens`} className="overflow-hidden" style={{ background: p.color }}>
+        <div className="wrap relative h-[25rem] max-w-5xl md:h-[34rem]"><Devices slug={p.slug} name={p.name} /></div>
       </section>
 
       <section className="sec-light pb-16 pt-14 sm:pb-24">

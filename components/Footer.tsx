@@ -7,7 +7,7 @@ const COLS: { h: string; l: [string, string][] }[] = [
 ];
 export function Footer() {
   return (
-    <footer className="bg-black text-white">
+    <footer className="overflow-hidden bg-black text-white max-md:pb-28">
       <div className="wrap grid gap-12 py-14 md:grid-cols-[1.3fr_2fr]">
         <div>
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -24,10 +24,11 @@ export function Footer() {
           ))}
         </div>
       </div>
-      <div className="wrap flex flex-col gap-2 border-t border-white/15 py-6 pb-28 text-sm text-white/65 sm:flex-row sm:justify-between md:pb-6">
-        <p>© {new Date().getFullYear()} wmars. Building for Africa.</p>
+      <div className="wrap flex flex-col gap-2 border-t border-white/15 py-6 text-sm text-white/65 sm:flex-row sm:justify-between">
+        <p>© {new Date().getFullYear()} wmars. Building for Africa. Photos from Unsplash.</p>
         <p>Founded by <a className="underline underline-offset-4 hover:text-white" href={SITE.founder.url}>{SITE.founder.name}</a></p>
       </div>
+      <p aria-hidden className="mega font-display">WMARS</p>
     </footer>
   );
 }

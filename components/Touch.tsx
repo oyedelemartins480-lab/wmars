@@ -20,7 +20,7 @@ export function Touch() {
     document.addEventListener("pointerdown", down, { passive: true });
 
     // reveal on scroll: elements inside a horizontal scroller reveal with their scroller
-    const targets = Array.from(document.querySelectorAll<HTMLElement>("main :is(h2,.lede,.tile,.row,ol>li,ul>li,form,article,.rv-x)")).filter((el) => !el.closest("#top"));
+    const targets = Array.from(document.querySelectorAll<HTMLElement>("main :is(h2,.lede,.tile,.row,ol>li,ul>li,form,article,.rv-x)")).filter((el) => !el.closest("#top") && !el.closest(".door,.stack-card"));
     const watch = new Map<Element, HTMLElement[]>();
     targets.forEach((el) => {
       const host = (el.closest(".snap-x") as HTMLElement | null) ?? el;
@@ -35,6 +35,10 @@ export function Touch() {
       (watch.get(e.target) ?? []).forEach((el) => el.classList.add("in")); io.unobserve(e.target);
     }), { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
     watch.forEach((_, host) => io.observe(host));
+
+    // phones: a photo turns to colour while it is in the middle of the screen
+    const lit = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("lit", e.isIntersecting)), { rootMargin: "-28% -20% -28% -20%" });
+    if (!window.matchMedia("(hover: hover)").matches) document.querySelectorAll(".photo").forEach((n) => lit.observe(n));
 
     let cleanFine = () => {};
     if (fine && !reduce) {
@@ -65,7 +69,7 @@ export function Touch() {
       loop(); window.addEventListener("pointermove", move, { passive: true });
       cleanFine = () => { window.removeEventListener("pointermove", move); cancelAnimationFrame(rr); };
     }
-    return () => { window.removeEventListener("scroll", prog); window.removeEventListener("resize", prog); document.removeEventListener("pointerdown", down); cancelAnimationFrame(raf); io.disconnect(); cleanFine(); };
+    return () => { window.removeEventListener("scroll", prog); window.removeEventListener("resize", prog); document.removeEventListener("pointerdown", down); cancelAnimationFrame(raf); io.disconnect(); lit.disconnect(); cleanFine(); };
   }, []);
 
   return (

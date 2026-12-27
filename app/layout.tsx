@@ -33,7 +33,7 @@ const jsonLd = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js");try{if(localStorage.getItem("wmars-inv")==="1")document.documentElement.classList.add("inv")}catch(e){}' }} /></head>
+      <head><link rel="preconnect" href="https://images.unsplash.com" /><script dangerouslySetInnerHTML={{ __html: 'document.documentElement.classList.add("js");try{if(localStorage.getItem("wmars-inv")==="1")document.documentElement.classList.add("inv")}catch(e){}' }} /></head>
       <body>
         <Splash />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
