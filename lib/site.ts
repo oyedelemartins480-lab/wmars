@@ -93,7 +93,7 @@ export type Member = { slug: string; name: string; role: string; bio: string; co
 /** To add a photo: drop the image in /public/team/ and set `photo: "/team/martins.jpg"` below. */
 export const TEAM: Member[] = [
   { slug: "martins", name: "Martins Oyedele", role: "Founder", color: "#0A0A0A", photo: "/team/martins.webp", bio: "A computer science student at the University of Lagos who builds technology for Africa's biggest pain points. Martins sets the direction and ships the products.", links: [{ label: "Portfolio", href: "https://wmars.live" }, { label: "Personal site", href: "https://martins.wmars.live" }, { label: "Links", href: "https://connect.wmars.live" }, { label: "GitHub", href: "https://github.com/oyedelemartins480-lab" }, { label: "X", href: "https://x.com/martinsoyedele_" }] },
-  { slug: "jerry", name: "Jerry", role: "Co-builder", color: "#737373", bio: "Coming soon." },
+  { slug: "albert", name: "Albert Jeremiah", role: "Co-builder", color: "#737373", photo: "/team/albert.webp", bio: "Coming soon." },
 ];
 
 /** Text colour that stays readable on a flat tone. */

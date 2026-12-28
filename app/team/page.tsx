@@ -25,7 +25,7 @@ export default function Team() {
                 <div className="relative grid aspect-[5/4] place-items-center overflow-hidden" style={{ background: m.photo ? "#D4D4D4" : "rgba(0,0,0,.18)" }}>
                   {m.photo
                     // eslint-disable-next-line @next/next/no-img-element
-                    ? <img src={m.photo} alt={m.name} className="keep absolute bottom-0 right-0 h-[96%] w-auto max-w-none object-contain grayscale transition-[filter] duration-700 hover:grayscale-0" />
+                    ? <img src={m.photo} alt={m.name} className={`keep absolute bottom-0 h-[96%] w-auto max-w-none object-contain grayscale transition-[filter] duration-700 hover:grayscale-0 ${m.slug === "martins" ? "right-0" : "left-1/2 -translate-x-1/2"}`} />
                     : <span aria-hidden className="font-display text-[clamp(5rem,16vw,9rem)] font-black leading-none">{initials(m.name)}</span>}
                 </div>
                 <div className="p-6 sm:p-8">
