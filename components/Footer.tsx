@@ -19,7 +19,7 @@ export function Footer() {
           {COLS.map((c) => (
             <div key={c.h}>
               <p className="font-display text-lg font-black">{c.h}</p>
-              <ul className="mt-2">{c.l.map(([n, h]) => <li key={n}><a href={h} className="inline-flex min-h-11 items-center text-white/75 hover:text-white">{n}</a></li>)}</ul>
+              <ul className="mt-2">{c.l.map(([n, h]) => <li key={n}><a href={h} {...(h.startsWith("https://") ? { target: "_blank", rel: "noopener" } : {})} className="inline-flex min-h-11 items-center text-white/75 hover:text-white">{n}</a></li>)}</ul>
             </div>
           ))}
         </div>

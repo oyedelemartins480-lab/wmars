@@ -142,7 +142,7 @@ export function Community() {
             Our community group is open to everyone: students, farmers, traders, gamers, engineers. It&apos;s free, and every voice counts.
           </p>
           <div className="mt-8 flex flex-col items-start gap-3">
-            <a href={COMMUNITY_HREF} {...ext} className="btn btn-primary max-sm:w-full">{COMMUNITY_URL ? "Join the group" : "Get the group link"}</a>
+            <a href={COMMUNITY_HREF} {...ext} className="btn btn-primary max-sm:w-full">{COMMUNITY_URL ? "Join the WhatsApp group" : "Get the group link"}</a>
             {!COMMUNITY_URL && <p className="text-sm text-[var(--muted)]">The group opens soon. Leave your email and we&apos;ll send you the link first.</p>}
             <ShareButton className="btn btn-ghost max-sm:w-full" />
           </div>

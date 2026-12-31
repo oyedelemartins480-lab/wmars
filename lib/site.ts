@@ -14,8 +14,8 @@ export const SITE = {
   github: "https://github.com/oyedelemartins480-lab",
 } as const;
 
-/** Community group link. Set NEXT_PUBLIC_COMMUNITY_URL in Vercel (then redeploy) and every Join button points to it. */
-export const COMMUNITY_URL = process.env.NEXT_PUBLIC_COMMUNITY_URL ?? "";
+/** Community group link. Every Join button points here. To change it, edit this line or set NEXT_PUBLIC_COMMUNITY_URL in Vercel. */
+export const COMMUNITY_URL = process.env.NEXT_PUBLIC_COMMUNITY_URL || "https://chat.whatsapp.com/FuvLj3MYdhx4tjZ0rF5pEK";
 export const COMMUNITY_HREF = COMMUNITY_URL || "/#community";
 
 export type Focus = { slug: string; name: string; color: string; line: string; projects: string[]; note?: { label: string; href: string } };
@@ -72,7 +72,7 @@ export const PROJECTS: Project[] = [
 ];
 
 export const ROADMAP = [
-  { when: "Now", title: "Early stage, in the open", color: "#0A0A0A", points: ["Four products out in the world, from a live MVP to early-stage", "Sharing what we learn and get wrong as we go", "Opening a community group for testers and problem-spotters"] },
+  { when: "Now", title: "Early stage, in the open", color: "#0A0A0A", points: ["Four products out in the world, from a live MVP to early-stage", "Sharing what we learn and get wrong as we go", "A community group open to testers and problem-spotters"] },
   { when: "2027", title: "Get seen. Ship our first startups.", color: "#737373", points: ["Grow our visibility by building publicly", "Release our first lines of startup products", "Learn from a community that tests and reviews everything"] },
   { when: "2028", title: "Expand. Bring in manufacturing.", color: "#D4D4D4", points: ["Expand into more markets and sectors", "Ship better, deeper solutions from what we learned", "Bring manufacturing companies to Africa"] },
 ];
@@ -85,7 +85,7 @@ export const PRINCIPLES = [
 ];
 
 export const UPDATES = [
-  { date: "2026-12-21", tag: "Announcement", title: "wmars is building in the open", body: "We're an early-stage company in Lagos with one mission: industrialize Africa. This is where we'll share what we ship, what we learn and what we get wrong. Our community group is opening next." },
+  { date: "2026-12-21", tag: "Announcement", title: "wmars is building in the open", body: "We're an early-stage company in Lagos with one mission: industrialize Africa. This is where we'll share what we ship, what we learn and what we get wrong. Our community group is open, and everyone is welcome." },
   { date: "2026-12-21", tag: "Products", title: "Four products, one direction", body: "Checkam, Billam, Runway and ProblemRadar are out in the world, from a live MVP to early-stage. Each has its own story page, with the problem it tackles and how." },
 ];
 

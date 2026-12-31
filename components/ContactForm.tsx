@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { SITE } from "@/lib/site";
+import { COMMUNITY_HREF, SITE } from "@/lib/site";
 
 const ROLES = ["Join the community", "I have a problem", "Test your products", "Share a solution", "Build with you", "Invest or partner"] as const;
 type Role = (typeof ROLES)[number];
@@ -40,7 +40,7 @@ export function ContactForm() {
     if (!ok) { (ev.currentTarget.querySelector('[aria-invalid="true"]') as HTMLElement | null)?.focus(); return; }
     setStatus("sending"); setMsg("");
     try {
-      const building = data.building?.trim().length >= 10 ? data.building : "Please send me the community group link.";
+      const building = data.building?.trim().length >= 10 ? data.building : "I want to join the community.";
       const res = await fetch("/api/partner", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ...data, building, role }) });
       if (!res.ok) throw new Error((await res.json().catch(() => ({}))).error || "Something went wrong.");
       setStatus("success"); navigator.vibrate?.([14, 40, 14]);
@@ -57,7 +57,8 @@ export function ContactForm() {
           }))}
         </div>
         <p className="font-display text-3xl font-extrabold">Thank you!</p>
-        <p className="mt-2 text-[#525252]">{joining ? "We'll send you the group link as soon as it's open." : "We read every message and will reply soon."}</p>
+        <p className="mt-2 text-[#525252]">{joining ? "One more step: tap below to join the group on WhatsApp." : "We read every message and will reply soon."}</p>
+        {joining && <a href={COMMUNITY_HREF} target="_blank" rel="noopener" className="btn btn-ink mt-6">Join the WhatsApp group</a>}
       </div>
     );
   }
@@ -76,6 +77,14 @@ export function ContactForm() {
           ))}
         </div>
       </fieldset>
+
+      {joining && (
+        <div className="rounded-2xl bg-[#F2F2F2] p-5">
+          <p className="font-bold">The group is open. You can join right now.</p>
+          <a href={COMMUNITY_HREF} target="_blank" rel="noopener" className="btn btn-ink mt-3 w-full">Join the WhatsApp group</a>
+          <p className="mt-3 text-sm text-[#525252]">Want to tell us who you are first? Fill in the form below.</p>
+        </div>
+      )}
 
       {[{ id: "name", l: "Your name", t: "text", ac: "name", ph: "Ada Obi" }, { id: "email", l: "Email", t: "email", ac: "email", ph: "you@example.com" }].map((f) => (
         <div key={f.id}>
@@ -101,7 +110,7 @@ export function ContactForm() {
           {msg} Your message is still here. Try again, or reach us on <a className="underline" href={SITE.whatsapp}>WhatsApp</a>.
         </p>
       )}
-      <button type="submit" disabled={status === "sending"} className="btn btn-ink w-full disabled:opacity-60">{status === "sending" ? "Sending…" : joining ? "Get the group link" : "Send message"}</button>
+      <button type="submit" disabled={status === "sending"} className="btn btn-ink w-full disabled:opacity-60">{status === "sending" ? "Sending…" : joining ? "Introduce yourself" : "Send message"}</button>
     </form>
   );
 }

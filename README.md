@@ -9,7 +9,7 @@ Company site for wmars. Next.js (App Router) + Tailwind v4. Font: Nunito. Icons:
 - Add a project: add to `PROJECTS`. It gets /projects/<slug> and a sitemap entry automatically.
 
 ## Community group link
-Set `NEXT_PUBLIC_COMMUNITY_URL` in Vercel and redeploy. Until it is set, the Join buttons scroll to the sign-up form and collect emails so you can send the link manually.
+The link lives in `lib/site.ts` (`COMMUNITY_URL`), and every Join button uses it. To change it, edit that line, or set `NEXT_PUBLIC_COMMUNITY_URL` in Vercel and redeploy.
 
 ## Deploy (Vercel)
 1. Import this repo as a new Vercel project.
